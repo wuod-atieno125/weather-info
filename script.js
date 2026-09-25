@@ -10,6 +10,7 @@ const weatherPanel = document.querySelector('.wpattern');
 const emptyState = document.querySelector('.empty-state');
 const searchButton = document.querySelector('.search-area button');
 const year = document.querySelector('footer small');
+let reloadTimer;
 
 if (year) year.textContent = new Date().getFullYear();
 
@@ -35,6 +36,9 @@ async function getWeather() {
             throw new Error('Weather is unavailable right now. Please try again.');
         }
         updateWeather(await response.json());
+        errorMessage.textContent = 'Forecast will refresh in 15 seconds.';
+        clearTimeout(reloadTimer);
+        reloadTimer = setTimeout(() => window.location.reload(), 15000);
     } catch (error) {
         errorMessage.textContent = error.message || 'Weather is unavailable right now. Please try again.';
     } finally {
