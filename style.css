@@ -45,9 +45,6 @@ body {
 .search-area button:focus-visible { outline: 3px solid #8bc8dc; outline-offset: 2px; }
 .search-area button:disabled { cursor: wait; opacity: .7; }
 #error { min-height: 1.3em; margin: .55rem .2rem 0; color: #b42318; font-size: .875rem; }
-.empty-state { display: grid; place-items: center; gap: .6rem; min-height: 240px; color: #7890a1; text-align: center; }
-.empty-state p { margin: 0; font-size: .95rem; }
-.empty-sun { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: #fff4d7; color: #efa928; font-size: 2.75rem; }
 .wpattern { display: none; }
 .wpattern.visible { display: block; }
 .pat { position: relative; overflow: hidden; margin: .25rem 0 .85rem; border-radius: 1.15rem; background: #35647b; }
@@ -81,7 +78,6 @@ footer { margin-top: 1.5rem; color: #8193a1; text-align: center; font-size: .8re
 @media (min-width: 700px) {
     body { padding-top: clamp(2rem, 8vh, 5rem); }
     .box { width: min(100%, 600px); }
-    .empty-state { min-height: 280px; }
 }
 
 /* Keep the card usable on narrow phones */
@@ -96,7 +92,6 @@ footer { margin-top: 1.5rem; color: #8193a1; text-align: center; font-size: .8re
     body { padding-top: 1rem; }
     .box { width: min(100%, 680px); }
     .app-header { margin-bottom: .85rem; }
-    .empty-state { min-height: 150px; }
     .pat img { aspect-ratio: 2.2 / 1; }
 }
 

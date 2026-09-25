@@ -7,7 +7,6 @@ const wind = document.getElementById('wind');
 const humidity = document.getElementById('humid');
 const weatherDetails = document.querySelector('.other-details');
 const weatherPanel = document.querySelector('.wpattern');
-const emptyState = document.querySelector('.empty-state');
 const searchButton = document.querySelector('.search-area button');
 const year = document.querySelector('footer small');
 let reloadTimer;
@@ -63,7 +62,6 @@ function updateWeather(data) {
     weatherIcon.alt = image.alt;
     weatherPanel.classList.add('visible');
     weatherDetails.classList.add('visible');
-    emptyState.hidden = true;
 }
 
 function getWeatherImage(condition, windSpeed) {
