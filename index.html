@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+    <link rel="stylesheet" href="style.css">
+    <title>Weather App</title>
+</head>
+<body>
+    <main class="wbox">
+        <section class="box" aria-labelledby="app-title">
+            <header class="app-header">
+                <span class="eyebrow">LOCAL FORECAST</span>
+                <h1 id="app-title">Weather, at a glance.</h1>
+                <p>Find current conditions for any city.</p>
+            </header>
+
+            <div class="search-area" role="search">
+                <label class="visually-hidden" for="city">City name</label>
+                <input type="search" id="city" placeholder="Search a city…" autocomplete="address-level2" enterkeyhint="search">
+                <button type="button">Search</button>
+            </div>
+            <p id="error" role="status" aria-live="polite"></p>
+
+            <div class="empty-state" aria-hidden="true">
+                <span class="empty-sun">☀</span>
+                <p>Your forecast will appear here</p>
+            </div>
+
+            <div class="wpattern">
+                <div class="pat">
+                    <img src="" alt="" id="weather">
+                    <div class="Wdetails">
+                        <p id="city-name"></p>
+                        <p id="temp"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="other-details" aria-label="Weather details">
+                <div class="detail">
+                    <img src="windyImage.jpeg" alt="" aria-hidden="true">
+                    <div><span>Wind</span><p id="wind"></p></div>
+                </div>
+                <div class="detail">
+                    <img src="humidity.jpeg" alt="" aria-hidden="true">
+                    <div><span>Humidity</span><p id="humid"></p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>© <small></small> SilentMover</footer>
+    <script src="script.js" defer></script>
+</body>
+</html>
