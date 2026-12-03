@@ -1,51 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102a43">
-    <link rel="stylesheet" href="style.css">
-    <title>Weather App</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12344e">
+  <meta name="description" content="Current conditions and a detailed seven-day weather timeline from Wuod Atieno.">
+  <title>Wuod Atieno | Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="wbox">
-        <section class="box" aria-labelledby="app-title">
-            <header class="app-header">
-                <span class="eyebrow">LOCAL FORECAST</span>
-                <h1 id="app-title">Weather, at a glance.</h1>
-                <p>Find current conditions for any city.</p>
-            </header>
+  <img class="trademark-watermark" src="profile/Logo.jpeg" alt="" aria-hidden="true">
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wuod Atieno home"><img class="brand-logo" src="profile/Logo.jpeg" alt=""><span>Wuod Atieno</span></a>
+    </header>
 
-            <div class="search-area" role="search">
-                <label class="visually-hidden" for="city">City name</label>
-                <input type="search" id="city" placeholder="Search a city…" autocomplete="address-level2" enterkeyhint="search">
-                <button type="button">Search</button>
-            </div>
-            <p id="error" role="status" aria-live="polite"></p>
-
-            <div class="wpattern">
-                <div class="pat">
-                    <img src="" alt="" id="weather">
-                    <div class="Wdetails">
-                        <p id="city-name"></p>
-                        <p id="temp"></p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="other-details" aria-label="Weather details">
-                <div class="detail">
-                    <img src="windyImage.jpeg" alt="" aria-hidden="true">
-                    <div><span>Wind</span><p id="wind"></p></div>
-                </div>
-                <div class="detail">
-                    <img src="humidity.jpeg" alt="" aria-hidden="true">
-                    <div><span>Humidity</span><p id="humid"></p></div>
-                </div>
-            </div>
+    <section class="search-stage" aria-labelledby="title">
+      <div class="search-content">
+        <div class="intro">
+          <h1 id="title">Your day, in <em>weather.</em></h1>
+        </div>
+        <div class="search-wrap">
+          <form class="search" id="search-form" role="search">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <label class="visually-hidden" for="city">Search for a city</label>
+            <input id="city" type="search" placeholder="Enter a city or destination" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-suggestions" required>
+            <button id="location-button" class="location-button" type="button" aria-label="Use my location" title="Use my location"><span class="location-icon" aria-hidden="true">⌖</span><span class="location-label">My location</span></button>
+            <button id="search-button" type="submit"><span>Show forecast</span><span aria-hidden="true">→</span></button>
+          </form>
+          <ul id="city-suggestions" class="city-suggestions" role="listbox" aria-label="City suggestions" hidden></ul>
+        </div>
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+        <section class="city-templates" aria-labelledby="template-heading">
+          <div class="template-heading"><h2 id="template-heading">Popular city searches</h2></div>
+          <div class="template-grid">
+            <button class="city-template" type="button" data-city="Nairobi, Kenya" aria-label="Search weather for Nairobi, Kenya"><img src="WeatherImages/clearSky.jpeg" alt=""><span class="template-name">Nairobi</span><span class="template-region">Kenya</span><span class="template-arrow" aria-hidden="true">↗</span></button>
+            <button class="city-template" type="button" data-city="London, United Kingdom" aria-label="Search weather for London, United Kingdom"><img src="WeatherImages/cloudy.jpeg" alt=""><span class="template-name">London</span><span class="template-region">United Kingdom</span><span class="template-arrow" aria-hidden="true">↗</span></button>
+            <button class="city-template" type="button" data-city="Tokyo, Japan" aria-label="Search weather for Tokyo, Japan"><img src="WeatherImages/sunny.jpeg" alt=""><span class="template-name">Tokyo</span><span class="template-region">Japan</span><span class="template-arrow" aria-hidden="true">↗</span></button>
+            <button class="city-template" type="button" data-city="Cape Town, South Africa" aria-label="Search weather for Cape Town, South Africa"><img src="WeatherImages/windy.jpeg" alt=""><span class="template-name">Cape Town</span><span class="template-region">South Africa</span><span class="template-arrow" aria-hidden="true">↗</span></button>
+          </div>
         </section>
-    </main>
-    <footer>© <small></small> SilentMover</footer>
-    <script src="script.js" defer></script>
+      </div>
+    </section>
+
+    <section id="weather-view" class="weather-view" hidden aria-live="polite">
+      <div class="dashboard">
+        <article class="current current-hero">
+          <img id="current-image" class="current-image" src="WeatherImages/sunny.jpeg" alt="" aria-hidden="true">
+          <div class="current-top"><div><p class="kicker">RIGHT NOW</p><h2 id="place">—</h2><p id="local-time" class="muted">—</p></div><div class="current-controls"><div class="unit-toggle" role="group" aria-label="Display units"><button type="button" data-unit="c" aria-pressed="true">°C</button><button type="button" data-unit="f" aria-pressed="false">°F</button></div><span id="current-symbol" class="weather-symbol" aria-hidden="true">☀️</span></div></div>
+          <div class="temperature-row"><p id="temperature" class="temperature">—°</p><div><p id="condition" class="condition">—</p><p class="feels">Feels like <span id="feels-like">—°</span></p></div></div>
+          <div class="current-stats">
+            <div><span class="stat-icon">↗</span><span class="stat-label">Wind</span><strong id="wind">—</strong></div>
+            <div><span class="stat-icon">◌</span><span class="stat-label">Humidity</span><strong id="humidity">—</strong></div>
+            <div><span class="stat-icon">☂</span><span class="stat-label">Precipitation</span><strong id="rain">—</strong></div>
+            <div><span class="stat-icon">◉</span><span class="stat-label">UV index</span><strong id="uv">—</strong></div>
+          </div>
+        </article>
+        <article class="outlook card">
+          <div class="section-heading"><div><h2>Seven-day forecast</h2></div></div>
+          <div id="day-list" class="day-list"></div>
+        </article>
+      </div>
+      <p class="source-note">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.</p>
+    </section>
+    <section id="recent-searches" class="history-section" aria-labelledby="history-title" hidden>
+      <div class="history-heading"><button id="clear-history" class="clear-history" type="button"><span aria-hidden="true">×</span> Clear history</button><div><h2 id="history-title">Recent searches</h2></div></div>
+      <div id="recent-list" class="recent-list"></div>
+    </section>
+    <p class="location-attribution">Location names by <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>.</p>
+    <footer><a class="footer-brand" href="#" aria-label="Wuod Atieno home"><img class="brand-logo" src="profile/Logo.jpeg" alt=""><span>Wuod Atieno</span></a><span class="footer-copyright">© <small id="year"></small> Wuod Atieno. All rights reserved.</span></footer>
+  </main>
+  <script src="script.js" defer></script>
 </body>
 </html>
